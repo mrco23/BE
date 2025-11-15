@@ -48,7 +48,7 @@ class AlbumsService {
 	}
 	async editAlbumById(id, { name, year }) {
 		const query = {
-			text: "UPDATE albums SET name = $1, year = $2 WHERE id = $3 RETURNING id",
+			text: "UPDATE albums SET name = $1, year = $2 WHERE id = $3 RETURNING id, name, year",
 			values: [name, year, id],
 		};
 		const result = await this._pool.query(query);
@@ -56,7 +56,7 @@ class AlbumsService {
 		if (!result.rows.length) {
 			throw new NotFoundError("Data tidak ditemukan");
 		}
-		return result.rows.map(mapDBToModel);
+		return result.rows.map(mapDBToModel)[0];
 	}
 
 	async deleteAlbumById(id) {

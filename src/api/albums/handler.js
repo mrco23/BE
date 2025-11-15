@@ -26,6 +26,7 @@ class AlbumsHandler {
 		const { id } = request.params;
 		const albums = await this._service.getAlbumById(id);
 		const songs = await this._service.getSongByAlbumId(id);
+		if (!songs) console.log(songs);
 
 		return {
 			status: "success",
