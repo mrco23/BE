@@ -22,11 +22,10 @@ class AlbumsHandler {
 		response.code(201);
 		return response;
 	}
-	async getAlbumByIdHandler(request, h) {
+	async getAlbumByIdHandler(request) {
 		const { id } = request.params;
 		const albums = await this._service.getAlbumById(id);
 		const songs = await this._service.getSongByAlbumId(id);
-		if (!songs) console.log(songs);
 
 		return {
 			status: "success",
@@ -38,7 +37,7 @@ class AlbumsHandler {
 			},
 		};
 	}
-	async putAlbumByIdHandler(request, h) {
+	async putAlbumByIdHandler(request) {
 		this._validator.validateAlbumPayload(request.payload);
 		const { id } = request.params;
 
