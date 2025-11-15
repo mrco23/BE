@@ -2,6 +2,7 @@ const { Pool } = require("pg");
 const { nanoid } = require("nanoid");
 const InvariantError = require("../exceptions/InvariantError");
 const NotFoundError = require("../exceptions/NotFoundError");
+const { mapDBToModel } = require("../utils");
 
 class AlbumsService {
 	constructor() {
@@ -30,7 +31,7 @@ class AlbumsService {
 		if (!result.rows.length) {
 			throw new NotFoundError("Data tidak ditemukan");
 		}
-		return result.rows;
+		return result.rows[0];
 	}
 	async getSongByAlbumId(albumId) {
 		const query = {

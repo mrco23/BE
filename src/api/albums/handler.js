@@ -1,5 +1,3 @@
-const { mapDBToModel } = require("../../utils");
-
 class AlbumsHandler {
 	constructor(service, validator) {
 		this._service = service;
@@ -28,6 +26,7 @@ class AlbumsHandler {
 		const { id } = request.params;
 		const albums = await this._service.getAlbumById(id);
 		const songs = await this._service.getSongByAlbumId(id);
+
 		return {
 			status: "success",
 			data: {
