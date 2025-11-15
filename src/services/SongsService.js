@@ -22,11 +22,25 @@ class SongsService {
 		}
 		return result.rows[0].id;
 	}
-	async getSongs() {
-		const query = {
+	async getSongs({ title, performer }) {
+		let query = {
 			text: "SELECT id, title, performer FROM songs",
 			values: [],
 		};
+
+		const conditions = [];
+		if (title) {
+			conditions.push(`LOWER(title) LIKE LOWER($${conditions.length + 1})`);
+			query.values.push(`%${title}%`);
+		}
+		if (performer) {
+			conditions.push(`LOWER(performer) LIKE LOWER($${conditions.length + 1})`);
+			query.values.push(`%${performer}%`);
+		}
+
+		if (conditions.length > 0) {
+			query.text += ` WHERE ${conditions.join(" AND ")}`;
+		}
 
 		const result = await this._pool.query(query);
 		return result.rows;
