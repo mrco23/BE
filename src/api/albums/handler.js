@@ -1,67 +1,67 @@
 class AlbumsHandler {
-  constructor(service, validator) {
-    this._service = service;
-    this._validator = validator;
+	constructor(service, validator) {
+		this._service = service;
+		this._validator = validator;
 
-    this.postAlbumHandler = this.postAlbumHandler.bind(this);
-    this.getAlbumByIdHandler = this.getAlbumByIdHandler.bind(this);
-    this.putAlbumByIdHandler = this.putAlbumByIdHandler.bind(this);
-    this.deleteAlbumByIdHandler = this.deleteAlbumByIdHandler.bind(this);
-  }
+		this.postAlbumHandler = this.postAlbumHandler.bind(this);
+		this.getAlbumByIdHandler = this.getAlbumByIdHandler.bind(this);
+		this.putAlbumByIdHandler = this.putAlbumByIdHandler.bind(this);
+		this.deleteAlbumByIdHandler = this.deleteAlbumByIdHandler.bind(this);
+	}
 
-  async postAlbumHandler(request, h) {
-    this._validator.validateAlbumPayload(request.payload);
-    const { name, year } = request.payload;
-    const albumId = await this._service.addAlbum({ name, year });
-    const response = h.response({
-      status: 'success',
-      message: 'Menambahkan album',
-      data: {
-        albumId,
-      },
-    });
-    response.code(201);
-    return response;
-  }
+	async postAlbumHandler(request, h) {
+		this._validator.validateAlbumPayload(request.payload);
+		const { name, year } = request.payload;
+		const albumId = await this._service.addAlbum({ name, year });
+		const response = h.response({
+			status: 'success',
+			message: 'Menambahkan album',
+			data: {
+				albumId,
+			},
+		});
+		response.code(201);
+		return response;
+	}
 
-  async getAlbumByIdHandler(request) {
-    const { id } = request.params;
-    const albums = await this._service.getAlbumById(id);
-    const songs = await this._service.getSongByAlbumId(id);
+	async getAlbumByIdHandler(request) {
+		const { id } = request.params;
+		const albums = await this._service.getAlbumById(id);
+		const songs = await this._service.getSongByAlbumId(id);
 
-    return {
-      status: 'success',
-      data: {
-        album: {
-          ...albums,
-          songs,
-        },
-      },
-    };
-  }
+		return {
+			status: 'success',
+			data: {
+				album: {
+					...albums,
+					songs,
+				},
+			},
+		};
+	}
 
-  async putAlbumByIdHandler(request) {
-    this._validator.validateAlbumPayload(request.payload);
-    const { id } = request.params;
+	async putAlbumByIdHandler(request) {
+		this._validator.validateAlbumPayload(request.payload);
+		const { id } = request.params;
 
-    const album = await this._service.editAlbumById(id, request.payload);
-    return {
-      status: 'success',
-      message: 'Mengubah album berdasarkan id album',
-      data: { album },
-    };
-  }
+		const album = await this._service.editAlbumById(id, request.payload);
+		return {
+			status: 'success',
+			message: 'Mengubah album berdasarkan id album',
+			data: { album },
+		};
+	}
 
-  async deleteAlbumByIdHandler(request) {
-    const { id } = request.params;
+	async deleteAlbumByIdHandler(request) {
+		const { id } = request.params;
 
-    await this._service.deleteAlbumById(id);
+		await this._service.deleteAlbumById(id);
 
-    return {
-      status: 'success',
-      message: 'Catatan berhasil dihapus',
-    };
-  }
+		return {
+			status: 'success',
+			message: 'Catatan berhasil dihapus',
+		};
+	}
 }
 
 module.exports = AlbumsHandler;
